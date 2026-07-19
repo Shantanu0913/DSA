@@ -5,17 +5,19 @@ int main() {
     scanf("%d", &n);
     int a[n];
 
-    for(int i = 0; i < n; i++) scanf("%d", &a[i]);
+    for(int i = 0; i < n; i++)
+        scanf("%d", &a[i]);
 
-    int reach = 0;
-    for(int i = 0; i < n; i++) {
-        if(i > reach) {
-            printf("false\n");
-            return 0;
+    for(int i = n - 1; i >= 0; i--) {
+        if(a[i] < 9) {
+            a[i]++;
+            break;
         }
-        if(i + a[i] > reach)
-            reach = i + a[i];
+        a[i] = 0;
     }
-    printf("true\n");
+
+    for(int i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
     return 0;
 }

@@ -2,19 +2,20 @@
 
 int main() {
     int n;
-    scanf("%d",&n);
-    int h[n];
-    for(int i=0;i<n;i++) scanf("%d",&h[i]);
+    scanf("%d", &n);
+    int a[n];
 
-    int maxArea = 0;
-    for(int i=0;i<n;i++) {
-        int minH = h[i];
-        for(int j=i;j<n;j++) {
-            if(h[j] < minH) minH = h[j];
-            int area = minH * (j - i + 1);
-            if(area > maxArea) maxArea = area;
+    for(int i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    for(int i = 0; i < n; i++) {
+        for(int j = i + 1; j < n; j++) {
+            if(a[i] == a[j]) {
+                printf("true\n");
+                return 0;
+            }
         }
     }
-    printf("%d\n", maxArea);
+    printf("false\n");
     return 0;
 }
